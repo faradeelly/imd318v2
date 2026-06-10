@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website - Personal Interests</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Retro Neocities style uses classic system fonts */
+            font-family: "MS Sans Serif", Geneva, sans-serif;
+        }
+
+        body {
+            background-color: #fffdf9; 
+            background-image: linear-gradient(90deg, transparent 50%, #e3ecf5 50%);
+            background-size: 16px 100%; 
+            
+            color: #2b3e50;
+            text-align: center;
+        }
+
+        .navbar {
+            background: #fffdf9;
+            border-bottom: 3px solid #2b3e50;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #2b3e50;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border: 1px dashed transparent;
+        }
+
+        .navbar a:hover {
+            color: #8bb2d6;
+            border: 1px dashed #2b3e50;
+            background-color: #fffefb;
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fffdf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #8bb2d6;
+            border: 2px solid #fffdf9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header-zone {
+            text-align: center;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 6px 6px 0px #8bb2d6;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2b3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6b7d90;
+            font-size: 13px;
+        }
+
+        .scrapbook-gallery {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto; 
+            width: 100%;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+        }
+
+        .scrapbook-gallery::-webkit-scrollbar {
+            height: 8px;
+        }
+        .scrapbook-gallery::-webkit-scrollbar-track {
+            background: #f0e9df;
+            border: 1px solid #2b3e50;
+        }
+        .scrapbook-gallery::-webkit-scrollbar-thumb {
+            background-color: #8bb2d6;
+            border: 1px solid #2b3e50;
+        }
+
+        .gallery-pic {
+            flex: 0 0 280px; 
+            height: 210px; 
+            background-color: #f0e9df;
+            border: 2px solid #2b3e50; 
+            object-fit: cover; 
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 180px;
+            gap: 25px;
+        }
+
+        .bento-item {
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            box-shadow: 5px 5px 0px #8bb2d6;
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            color: #2b3e50;
+        }
+
+        .bento-grid .bento-item:nth-child(2) { box-shadow: 5px 5px 0px #a4c4e2; }
+        .bento-grid .bento-item:nth-child(3) { box-shadow: 5px 5px 0px #cadcf0; }
+        .bento-grid .bento-item:nth-child(4) { box-shadow: 5px 5px 0px #8bb2d6; }
+
+        .bento-item:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #2b3e50;
+            background: #fffdf9;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .item-large { grid-column: span 2; grid-row: span 2; }
+        .item-tall { grid-row: span 2; }
+        .item-wide { grid-column: span 2; }
+
+        .bento-tag {
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 4px 10px;
+            font-weight: bold;
+            border-right: 2px solid #2b3e50;
+            border-bottom: 2px solid #2b3e50;
+        }
+
+        .bento-title {
+            font-size: 16px;
+            color: #2b3e50;
+            font-weight: bold;
+            margin-bottom: 6px;
+            text-transform: lowercase;
+        }
+
+        .bento-title::before {
+            content: "✦ "; 
+            color: #8bb2d6;
+        }
+
+        .bento-desc {
+            font-size: 12px;
+            color: #4f6378;
+            line-height: 1.5;
+        }
+
+        .footer {
+            margin-top: 80px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #2b3e50;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #cadcf0;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fffdf9;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            font-size: 11px;
+            opacity: 0.8;
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 2px solid #fffdf9;
+            background: #8bb2d6;
+            color: #2b3e50;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px #1a2936;
+        }
+
+        .social-btn:hover {
+            background: #fffdf9;
+            color: #2b3e50;
+            box-shadow: 1px 1px 0px #1a2936;
+            transform: translate(2px, 2px);
+        }
+
+        @media (max-width: 768px) {
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .item-large, .item-tall, .item-wide { grid-column: span 1; grid-row: span 1; }
+            .bento-item { padding-top: 40px; }
+            .navbar a { 
+                display: inline-block; 
+                margin: 5px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="aboutme.html">About Me</a>
+        <a href="hobby.html">Hobby</a>
+        <a href="education.html">Education</a>
+        <a href="experience.html">Experience</a>
+        <a href="personalinterest.html">Personal Interest</a>
+        <a href="family.html">Family</a>
+        <a href="friends.html">Friends</a>
+    </div>
+
+    <div class="container">
+        <div class="header-zone">
+            <h2>── ✧ What's currently I've been into ✧ ──</h2>
+            <p class="subtitle">everyday sparks of curiosity & creative escapes.</p>
+        </div>
+        
+        <div class="bento-grid">
+    
+            <div class="bento-item item-large">
+                <span class="bento-tag">LIMA Langkawi 2025</span>
+                
+                <div class="scrapbook-gallery">
+                    <video class="gallery-pic" controls>
+                        <source src="video/sukhoi.mp4" type="video/mp4">
+		    </video>
+                        <source src="video/jetrussia.mp4" type="video/MP4">
+                    </video>
+                    <img class="gallery-pic" src="image/lima1.jpg" alt="lima1">
+                    <img class="gallery-pic" src="image/lima2.jpg" alt="Sukhoi Low Pass">
+                    <img class="gallery-pic" src="image/lima3.jpg" alt="Sukhoi Tail Wing">
+                    <img class="gallery-pic" src="image/lima4.jpg" alt="Sukhoi Afterburner">
+                    <img class="gallery-pic" src="image/lima5.jpg" alt="Sukhoi Afterburner">
+                    <img class="gallery-pic" src="image/lima6.jpg" alt="Sukhoi Afterburner">
+                </div>
+
+                <div style="font-size: 11px; color: #8bb2d6; margin-bottom: 2px; font-weight: bold;">📅 EVENT DATE: 25 MAY 2025</div>
+                <h3 class="bento-title">second day at lima demonstrates</h3>
+                <p class="bento-desc">Capturing Ciksu/Suhkoi SU-30 that currently given a name: Toruk Makto, Pikachu and Russian Knight (Russian Jet). Back to 2022, It was a year I got new interest, aviation. Not much, I like to see their flanker and flypass. Use the scrollbar above to see my full collection.</p>
+            </div>
+
+            <div class="bento-item item-tall">
+                <span class="bento-tag">Random Capture</span>
+                
+                <div class="scrapbook-gallery">
+                    <img class="gallery-pic" src="image/random1.jpg" alt="Patch Row 1">
+                    <img class="gallery-pic" src="image/random2.jpg" alt="Patch Row 2">
+                    <img class="gallery-pic" src="image/random3.jpg" alt="Morale Patch">
+                </div>
+
+                <div style="font-size: 11px; color: #8bb2d6; margin-bottom: 2px; font-weight: bold;">📅 LAST UPDATED: MAY 2026</div>
+                <h3 class="bento-title">mixed</h3>
+                <p class="bento-desc">I have been following a lot of information about military events, RMAF, Navy or Royal Malaysian Army since 2023. A little sneak peak from the random pictures I took, although not many.</p>
+            </div>
+
+            <div class="bento-item item-tall">
+                <span class="bento-tag">HUT TLDM (Armada) 2026</span>
+                
+                <div class="scrapbook-gallery" style="overflow: hidden; margin-bottom: auto; margin-top: 15px;">
+                    <img class="gallery-pic" src="image/armada.jpg" alt="Armada Display" style="width: 100%; height: 100%;">
+                </div>
+
+                <div style="font-size: 11px; color: #8bb2d6; margin-bottom: 2px; font-weight: bold;">📅 EVENT DATE: 2 MAY 2026</div>
+                <h3 class="bento-title">Hari Terbuka Armada</h3>
+                <p class="bento-desc">Visited the Royal Malaysian Navy base in Lumut to watch tactical flight demonstrations in conjunction with the 92nd anniversary of the HUT, HUT TLDM 92 Anniversary.</p>
+            </div>
+
+            <div class="bento-item item-large">
+                <span class="bento-tag">Merdeka Day 2024 & Open ASEAN Ship 2026</span>
+                
+                <div class="scrapbook-gallery">
+                    <img class="gallery-pic" src="image/merdeka1.jpg" alt="Formation A">
+                    <img class="gallery-pic" src="image/merdeka2.jpg" alt="Formation B">
+                    <img class="gallery-pic" src="image/merdeka3.jpg" alt="Fighter Jets">
+                    <img class="gallery-pic" src="image/merdeka4.jpg" alt="Formation A">
+                    <img class="gallery-pic" src="image/merdeka5.jpg" alt="Formation B">
+                    <img class="gallery-pic" src="image/merdeka6.jpg" alt="Fighter Jets">
+                </div>
+
+                <div style="font-size: 11px; color: #8bb2d6; margin-bottom: 2px; font-weight: bold;">📅 EVENT DATE: 31 AUG 2024 & 17 AUGS`` 2025</div>
+                <h3 class="bento-title">67th Malaysian Indenpendence Day & ASEAN Open Ship 2025</h3>
+                <p class="bento-desc">Trying to catch up and capture when Sukhoi's flanker and flypass, but I missed it and my devices to capture it a bit limited, so I only managed to take picture of Royal Malaysian Army from differents departments and unit. Even from Elite units such as, GGK (Grup Gerak Khas), VAT69 and PARA. However, my favourite part to see is, K9 Units and tactical uniform ^3^</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+    <div class="footer-links">
+        <a href="aboutme.html">About</a>
+        <a href="aboutme.html#legal">Privacy Policy</a>
+        <a href="aboutme.html#legal">Disclaimer</a>
+    </div>
+
+    <a href="https://www.instagram.com/rhythmmint?igsh=MW9haHdveWFlbzdmbQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">
+        Instagram
+    </a>
+
+    <p>Last Updated: May 2026</p>
+    <p>© 2026 Nur. All Rights Reserved.</p>
+    <p>This website is created for educational purposes only.</p>
+</div>
+
+</body>
+</html>
+
+
+
+

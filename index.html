@@ -1,0 +1,335 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "MS Sans Serif", Geneva, sans-serif;
+        }
+
+        body {
+            background-color: #fffdf9; 
+            background-image: linear-gradient(90deg, transparent 50%, #e3ecf5 50%);
+            background-size: 16px 100%; 
+            color: #2b3e50;
+            text-align: center;
+        }
+
+        .navbar {
+            background: #fffdf9;
+            border-bottom: 3px solid #2b3e50;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #2b3e50;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border: 1px dashed transparent;
+        }
+
+        .navbar a:hover {
+            color: #8bb2d6;
+            border: 1px dashed #2b3e50;
+            background-color: #fffefb;
+        }
+
+        .header {
+            position: relative;
+            max-width: 1000px;  
+            width: 95%;       
+            height: 500px;     
+            margin: 35px auto 0 auto; 
+            overflow: hidden;
+            border: 3px solid #2b3e50;
+            background-color: #2b3e50; 
+            box-shadow: 6px 6px 0px #8bb2d6; 
+        }
+
+        .header input[type="radio"] {
+            display: none;
+        }
+
+        .slider-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            z-index: 1;
+        }
+
+        #slide1:checked ~ .slider-wrapper .img1,
+        #slide2:checked ~ .slider-wrapper .img2,
+        #slide3:checked ~ .slider-wrapper .img3 {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(43, 62, 80, 0.25); 
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #fffdf9;
+            font-size: 20px;
+            font-weight: bold;
+            background: rgba(43, 62, 80, 0.8);
+            padding: 10px 14px;
+            border: 2px solid #fffdf9;
+            cursor: pointer;
+            z-index: 4;
+            user-select: none;
+            box-shadow: 3px 3px 0px #1a2936;
+            display: none; 
+        }
+        .slider-arrow.left { left: 15px; }
+        .slider-arrow.right { right: 15px; }
+
+        .slider-arrow:hover { 
+            background: #8bb2d6; 
+            color: #2b3e50; 
+        }
+        .slider-arrow:active {
+            transform: translateY(-50%) translate(2px, 2px);
+            box-shadow: 1px 1px 0px #1a2936;
+        }
+
+        #slide1:checked ~ .arrow-r2, #slide1:checked ~ .arrow-l3 { display: block; }
+         
+        #slide2:checked ~ .arrow-r3, #slide2:checked ~ .arrow-l1 { display: block; }
+         
+        #slide3:checked ~ .arrow-r1, #slide3:checked ~ .arrow-l2 { display: block; }
+
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 40px 20px;
+        }
+
+        .profile-section {
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 40px;
+            box-shadow: 6px 6px 0px #8bb2d6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+
+        .photo-placeholder {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 3px solid #2b3e50;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+            box-shadow: 4px 4px 0px #8bb2d6;
+            background: #f0e9df;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: 5px 5px 0px #2b3e50;
+            transition: all 0.2s ease;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-text {
+            max-width: 500px;
+        }
+
+        .profile-text h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2b3e50;
+            margin-bottom: 12px;
+            text-transform: lowercase;
+        }
+
+        .profile-text h2::before {
+            content: "✦ ";
+            color: #8bb2d6;
+        }
+
+        .profile-text p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #4f6378;
+        }
+
+        .footer {
+            margin-top: 80px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #2b3e50;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #cadcf0;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fffdf9;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            font-size: 11px;
+            opacity: 0.8;
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 2px solid #fffdf9;
+            background: #8bb2d6;
+            color: #2b3e50;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px #1a2936;
+        }
+
+        .social-btn:hover {
+            background: #fffdf9;
+            color: #2b3e50;
+            box-shadow: 1px 1px 0px #1a2936;
+            transform: translate(2px, 2px);
+        }
+
+        @media (max-width: 768px) {
+            .header { height: 260px; margin-top: 15px; }
+            .profile-section { flex-direction: column; text-align: center; padding: 25px; }
+            .navbar a { display: inline-block; margin: 5px; }
+            .slider-arrow { padding: 6px 10px; font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About Me</a>
+    <a href="hobby.html">Hobby</a>
+    <a href="education.html">Education</a>
+    <a href="experience.html">Experience</a>
+    <a href="personalinterest.html">Personal Interest</a>
+    <a href="family.html">Family</a>
+    <a href="friends.html">Friends</a>
+</div>
+
+<div class="header">
+    <input type="radio" name="slider-control" id="slide1" checked>
+    <input type="radio" name="slider-control" id="slide2">
+    <input type="radio" name="slider-control" id="slide3">
+
+    <label for="slide3" class="slider-arrow left arrow-l3">&lt;</label>
+    <label for="slide1" class="slider-arrow left arrow-l1">&lt;</label>
+    <label for="slide2" class="slider-arrow left arrow-l2">&lt;</label>
+
+    <label for="slide2" class="slider-arrow right arrow-r2">&gt;</label>
+    <label for="slide3" class="slider-arrow right arrow-r3">&gt;</label>
+    <label for="slide1" class="slider-arrow right arrow-r1">&gt;</label>
+    
+    <div class="slider-wrapper">
+        <img src="image/header.jpg" class="slide img1" alt="Header Slide 1">
+        <img src="image/header2.jpg" class="slide img2" alt="Header Slide 2">
+        <img src="image/header3.jpg" class="slide img3" alt="Header Slide 3">
+    </div> </div> <div class="container">
+    <div class="profile-section">
+        <a href="aboutme.html">
+            <div class="photo-placeholder">
+                <img src="image/placeholder.jpg" class="pocket-object" alt="Profile Image">
+                <img src="image/pocket.png" class="pocket-front" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+            </div>
+        </a>
+        
+        <div class="profile-text">
+            <h2>Please click my picture profile for more "About Me"</h2>
+            <p>
+                Hello! My name is Nur Farra Izzatie. I am a part 5 student that currently pursuing a Diploma in Information Management. The reason I created this personal account because I was required to create one for individual assignment. During making personal website, I enjoyed it so much. I found out that HTML and CSS are not that hard to unserstand, you just need to understand what certain code functions for.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-links">
+        <a href="aboutme.html">About</a>
+        <a href="aboutme.html#legal">Privacy Policy</a>
+        <a href="aboutme.html#legal">Disclaimer</a>
+    </div>
+
+    <a href="https://www.instagram.com/rhythmmint?igsh=MW9haHdveWFlbzdmbQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">
+        Instagram
+    </a>
+
+    <p>Last Updated: May 2026</p>
+    <p>© 2026 Nur. All Rights Reserved.</p>
+    <p>This website is created for educational purposes only.</p>
+</div>
+
+</body>
+</html>

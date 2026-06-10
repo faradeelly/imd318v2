@@ -1,0 +1,444 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education - My Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "MS Sans Serif", Geneva, sans-serif;
+        }
+
+        body {
+            background-color: #fffdf9; 
+            background-image: linear-gradient(90deg, transparent 50%, #e3ecf5 50%);
+            background-size: 16px 100%; 
+            color: #2b3e50;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background: #fffdf9;
+            border-bottom: 3px solid #2b3e50;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a, .dropbtn {
+            text-decoration: none;
+            color: #2b3e50;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border: 1px dashed transparent;
+            background: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .navbar a:hover, .dropdown:hover .dropbtn {
+            color: #8bb2d6;
+            border: 1px dashed #2b3e50;
+            background-color: #fffefb;
+        }
+
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #fffdf9;
+            min-width: 200px;
+            border: 3px solid #2b3e50;
+            box-shadow: 4px 4px 0px #8bb2d6;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 0;
+            text-align: left;
+        }
+
+        .dropdown-content a {
+            color: #2b3e50;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            margin: 0;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #e3ecf5;
+            color: #2b3e50;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            flex: 1;
+        }
+
+        .header-zone {
+            text-align: center;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 6px 6px 0px #8bb2d6;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2b3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6b7d90;
+            font-size: 13px;
+        }
+
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2b3e50;
+            margin-bottom: 10px;
+            text-transform: lowercase;
+        }
+
+        .page-title::before {
+            content: "✦ ";
+            color: #8bb2d6;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #4f6378;
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 35px;
+            text-align: left;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 10px;
+            bottom: 10px;
+            width: 0px;
+            border-left: 3px dashed #2b3e50;
+        }
+
+        .education-card {
+            position: relative;
+            display: flex;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            border-radius: 0px;
+            margin-bottom: 40px;
+            box-shadow: 5px 5px 0px #8bb2d6;
+            overflow: hidden;
+            scroll-margin-top: 100px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #preschool   { box-shadow: 5px 5px 0px #709fc6; }
+        #elementary  { box-shadow: 5px 5px 0px #8bb2d6; }
+        #highschool  { box-shadow: 5px 5px 0px #a4c4e2; }
+        #diploma     { box-shadow: 5px 5px 0px #cadcf0; }
+
+        .education-card::before {
+            content: '✦';
+            position: absolute;
+            left: -39px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            font-size: 16px;
+            line-height: 16px;
+            color: #2b3e50;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .education-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #2b3e50;
+        }
+
+        .card-image-box {
+            width: 280px;
+            min-height: 200px;
+            position: relative;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-right: 3px solid #2b3e50;
+        }
+
+        .card-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .education-card:hover .card-image-box img {
+            transform: scale(1.03); 
+        }
+
+        .card-text-box {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fffdf9;
+        }
+
+        .card-text-box h2 {
+            color: #2b3e50;
+            margin: 0 0 5px 0;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: lowercase;
+        }
+
+        .card-text-box h2::before {
+            content: "✦ ";
+            color: #8bb2d6;
+        }
+
+        .card-text-box .meta-info {
+            font-weight: bold;
+            color: #4f6378;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #2b3e50;
+            padding-bottom: 4px;
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        .card-text-box p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+            color: #4f6378;
+        }
+
+        @media (max-width: 768px) {
+            .education-card {
+                flex-direction: column;
+            }
+            .card-image-box {
+                width: 100%;
+                height: 180px;
+                border-right: none;
+                border-bottom: 3px solid #2b3e50;
+            }
+            .timeline::before, .education-card::before {
+                display: none; 
+            }
+            .timeline {
+                padding-left: 0;
+            }
+        }
+
+        .footer {
+            margin-top: 80px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #2b3e50;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #cadcf0;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fffdf9;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            font-size: 11px;
+            opacity: 0.8;
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 2px solid #fffdf9;
+            background: #8bb2d6;
+            color: #2b3e50;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px #1a2936;
+        }
+
+        .social-btn:hover {
+            background: #fffdf9;
+            color: #2b3e50;
+            box-shadow: 1px 1px 0px #1a2936;
+            transform: translate(2px, 2px);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About Me</a>
+    <a href="hobby.html">Hobby</a>
+    
+    <div class="dropdown">
+        <a href="education.html" class="dropbtn">Education</a>
+        <div class="dropdown-content">
+            <a href="education.html#preschool">Pre-School</a>
+            <a href="education.html#elementary">Elementary School</a>
+            <a href="education.html#highschool">High School</a>
+            <a href="education.html#diploma">Pre-Diploma & Diploma</a>
+        </div>
+    </div>
+
+    <a href="experience.html">Experience</a>
+    <a href="personalinterest.html">Personal Interest</a>
+    <a href="family.html">Family</a>
+    <a href="friends.html">Friends</a>
+</div>
+
+<div class="container">
+    <div class="header-zone">
+        <h2>── ✧ education ✧ ──</h2>
+        <p class="subtitle">academic milestones, deep dives & learning horizons.</p>
+    </div>
+
+    <div class="timeline">
+
+        <div id="preschool" class="education-card">
+            <div class="card-image-box">
+                <img src="image/preschool.jpg" alt="Pre-school memory photo">
+            </div>
+            <div class="card-text-box">
+                <h2>Pre-School</h2>
+                <div class="meta-info">Tabika Kemas Kampung Terang, Balik Pulau, Penang • 2011 </div>
+                <p>
+                    When I was 6 years old, I was considered late to start school because the average child around me started school at the age of 4-5. However, Alhamdulillah, I was also fortunate, I was able to start kindergarten at the age of 6. My kindergarten teacher was quite surprised by my progress even though I had only been to school for 1 year, but I can quickly caught on. This is because my father had prepared me by studying at home. #MyHeroDad.</p>
+                </p>
+            </div>
+        </div>
+
+        <div id="elementary" class="education-card">
+            <div class="card-image-box">
+                <img src="image/elementary.jpg" alt="Elementary school memory photo">
+            </div>
+            <div class="card-text-box">
+                <h2>Elementary School</h2>
+                <div class="meta-info">Sekolah Kebangsaan Balik Pulau (SKBP), Penang • 2012 - 2017 </div>
+                <p>
+                    This is me when I was in Jawi class, an evening school called KAFA. I was around 7-8 years old. When I was in primary school, I attended 3 learning sessions, regular school which was at Sekolah Kebangsaan Balik Pulau, in the afternoon I went to KAFA class which was Sekolah Pendidikan Agama Kampung Terang and at night I went to Quran recitation (Ngaji Al-Quran) with my grandmother.
+                </p>
+            </div>
+        </div>
+
+        <div id="highschool" class="education-card">
+            <div class="card-image-box">
+                <img src="image/highschool.jpg" alt="High school memory photo">
+            </div>
+            <div class="card-text-box">
+                <h2>High School</h2>
+                <div class="meta-info">Sekolah Menengah Seri Balik Pulau (SMK Seri), Penang • Graduated 2022 </div>
+                <p>
+                    My highschool era was a point where my faith was tested, where I lost my father before the Movement Control Order (MCO) which lasted for 2-3 years. In my highschool year, I was tested and I didn't like my secondary school days. I lost my friends and family. Alhamdulillah, I managed to finish my highschool days well. SPM result in 2023, Alhamdulillah, was good in line with the effort and energy I put in.
+                </p>
+            </div>
+        </div>
+
+        <div id="diploma" class="education-card">
+            <div class="card-image-box">
+                <img src="image/diploma.jpg" alt="University campus life photo">
+            </div>
+            <div class="card-text-box">
+                <h2>Pre-Diploma & Diploma</h2>
+                <div class="meta-info">UiTM Permatang Pauh, Penang - UiTM Merbok, Kedah • 2023 - 2026</div>
+                <p>
+                    In October 2023, I got an offer to continue my studies at UiTM Permatang Pauh in the Pre-Diploma of Commerce department. There I was able to learn a lot of things and make new friends. I continued my studies for only about 6 months, which is 1 semester before continuing to the diploma level. Not to forget, the friends I made at UiTM Permatang Pauh, I still keep in touch and am close friends with during my diploma at UiTM Merbok. </p> 
+<p>
+<p>
+After a semester break of 2-3 months, I continued my diploma in Information Management (IM) for 2.5 years. Here, I learned more things, friends from various university clubs and so on. #SayaBangga #UiTMDiHatiKu</p>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-links">
+        <a href="aboutme.html">About</a>
+        <a href="aboutme.html#legal">Privacy Policy</a>
+        <a href="aboutme.html#legal">Disclaimer</a>
+    </div>
+
+    <a href="https://www.instagram.com/rhythmmint?igsh=MW9haHdveWFlbzdmbQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">
+        Instagram
+    </a>
+
+    <p>Last Updated: May 2026</p>
+    <p>© 2026 Nur. All Rights Reserved.</p>
+    <p>This website is created for educational purposes only.</p>
+</div>
+
+</body>
+</html>

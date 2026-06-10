@@ -1,0 +1,467 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobbies - Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "MS Sans Serif", Geneva, sans-serif;
+        }
+
+        body {
+            background-color: #fffdf9; 
+            background-image: linear-gradient(90deg, transparent 50%, #e3ecf5 50%);
+            background-size: 16px 100%; 
+            color: #2b3e50;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #fffdf9;
+            border-bottom: 3px solid #2b3e50;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #2b3e50;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border: 1px dashed transparent;
+        }
+
+        .navbar a:hover {
+            color: #8bb2d6;
+            border: 1px dashed #2b3e50;
+            background-color: #fffefb;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px; 
+            margin: 0 auto;
+            padding: 50px 20px;
+            flex: 1;
+        }
+
+        .header-zone {
+            text-align: center;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            margin-bottom: 40px;
+            /* Old school 90s hard block shadow */
+            box-shadow: 6px 6px 0px #8bb2d6;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2b3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6b7d90;
+            font-size: 13px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2b3e50;
+            margin-bottom: 10px;
+            text-transform: lowercase;
+        }
+
+        .page-title::before {
+            content: "✦ ";
+            color: #8bb2d6;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #4f6378;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hobby-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 30px; 
+            align-items: center;
+            width: 100%;
+            text-align: left;
+        }
+
+        .toggle-trigger {
+            display: none;
+        }
+            
+        .hobby-box {
+            position: relative;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            box-shadow: 5px 5px 0px #8bb2d6;
+            overflow: hidden; 
+            cursor: pointer;
+            display: block; 
+            width: 100%;
+            max-width: 700px; 
+
+            
+        }
+
+        .hobby-stack > div:nth-child(1) .hobby-box { animation-delay: 0.0s; animation-duration: 5.0s; }
+        .hobby-stack > div:nth-child(2) .hobby-box { animation-delay: 0.6s; animation-duration: 5.5s; box-shadow: 5px 5px 0px #a4c4e2; }
+        .hobby-stack > div:nth-child(3) .hobby-box { animation-delay: 1.2s; animation-duration: 4.8s; box-shadow: 5px 5px 0px #cadcf0; }
+
+        .hobby-box:hover {
+            animation-play-state: paused; 
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #2b3e50;
+            transition: all 0.2s ease;
+        }
+
+        .box-image-bg {
+            position: relative;
+            height: 250px; 
+            overflow: hidden;
+            border-bottom: 3px solid #2b3e50;
+        }
+
+        .box-image-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hobby-box:hover .box-image-bg img {
+            transform: scale(1.03);
+            transition: transform 0.4s ease;
+        }
+
+        .box-image-bg::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(43, 62, 80, 0.1), rgba(43, 62, 80, 0.3));
+        }
+
+        .box-text-content {
+            padding: 25px 30px;
+            background: #fffdf9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .box-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .box-header h3 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2b3e50;
+            margin: 0;
+            text-transform: lowercase;
+        }
+
+        .box-header h3::before {
+            content: "✦ ";
+            color: #8bb2d6;
+        }
+
+        .click-hint {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2b3e50;
+            font-weight: bold;
+            border: 1px dashed #2b3e50;
+            padding: 2px 6px;
+            background: #fffdf9;
+        }
+
+        .hobby-box:hover .click-hint {
+            background: #8bb2d6;
+        }
+
+        .info-panel {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.4s ease-out, opacity 0.3s ease-out, margin-top 0.3s ease, padding 0.4s ease;
+            background: #fffdf9;
+            color: #2b3e50;
+            padding: 0 24px; 
+        }
+
+        .toggle-trigger:checked ~ .hobby-box .info-panel {
+            max-height: 800px; 
+            opacity: 1;
+            margin-top: 20px;
+            padding: 24px;
+            border: 2px solid #2b3e50;
+            background: #fffefb;
+            box-shadow: inset 3px 3px 0px rgba(139, 178, 214, 0.2);
+        }
+
+        .toggle-trigger:checked ~ .hobby-box .click-hint {
+            background: #2b3e50;
+            color: #fffdf9;
+        }
+
+        .panel-split {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap; 
+        }
+
+        .panel-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .panel-text p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #4f6378;
+        }
+
+        .panel-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .panel-gallery img {
+            width: 100%;
+            height: 200px; 
+            object-fit: cover;
+            border: 2px solid #2b3e50;
+            box-shadow: 3px 3px 0px #8bb2d6;
+        }
+
+        .footer {
+            margin-top: 80px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #2b3e50;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #cadcf0;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fffdf9;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            font-size: 11px;
+            opacity: 0.8;
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 2px solid #fffdf9;
+            background: #8bb2d6;
+            color: #2b3e50;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px #1a2936;
+        }
+
+        .social-btn:hover {
+            background: #fffdf9;
+            color: #2b3e50;
+            box-shadow: 1px 1px 0px #1a2936;
+            transform: translate(2px, 2px);
+        }
+
+        @media (max-width: 768px) {
+            .hobby-box {
+                animation: none !important; 
+            }
+        }
+
+        @keyframes retroFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="aboutme.html">About Me</a>
+    <a href="hobby.html">Hobby</a>
+    <a href="education.html">Education</a>
+    <a href="experience.html">Experience</a>
+    <a href="personalinterest.html">Personal Interest</a>
+    <a href="family.html">Family</a>
+    <a href="friends.html">Friends</a>
+</div>
+
+<div class="container">
+    <div class="header-zone">
+        <h2>── ✧ my hobby ✧ ──</h2>
+        <p class="subtitle">creative escapes, curated routines & slow afternoons.</p>
+    </div>
+
+    <div class="hobby-stack">
+        
+        <div>
+            <input type="checkbox" id="hobby1-toggle" class="toggle-trigger">
+            <label for="hobby1-toggle" class="hobby-box">
+                <div class="box-image-bg">
+                    <img src="image/book.jpg" alt="Books">
+                </div>
+                <div class="box-text-content">
+                    <div class="box-header">
+                        <h3>Read Book</h3>
+                        <span class="click-hint">View Details</span>
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="panel-split">
+                            <div class="panel-text">
+                                <p><strong>To spend my leisure time:</strong> I realized, read books became one of the warmest parts of my life because every page felt like a place where I could rest my mind quietly. I loved how stories could comfort me without asking anything from me and make lonely days feel softer somehow. Whenever the real world became too loud or tiring I would disappear into books and feel at home again.</p>
+                            </div>
+                            <div class="panel-gallery">
+                                <img src="image/book1.jpg" alt="Design Snapshot 1">
+                                <img src="image/book2.jpg" alt="Design Snapshot 2">
+                                <img src="image/book3.jpg" alt="Design Snapshot 3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+        </div>
+
+        <div>
+            <input type="checkbox" id="hobby2-toggle" class="toggle-trigger">
+            <label for="hobby2-toggle" class="hobby-box">
+                <div class="box-image-bg">
+                    <img src="image/anime.jpg" alt="Watch an Anime">
+                </div>
+                <div class="box-text-content">
+                    <div class="box-header">
+                        <h3>Watching Anime</h3>
+                        <span class="click-hint">View Details</span>
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="panel-split">
+                            <div class="panel-text">
+                                <p><strong>How I escape from exhausted and reality life:</strong> Watching anime became one of the ways I escaped from an exhausting and depressing life because it made me forget reality for a little while. The stories and characters comforted me during days when everything felt heavy and lonely. If I could choose another life I would gladly turn myself into an anime character hehe because their worlds always seem warmer than mine.</p>
+                            </div>
+                            <div class="panel-gallery">
+                                <img src="image/anime1.jpg" alt="Howl's moving castle 1">
+                                <img src="image/anime2.jpg" alt="Demon slayer 2">
+                                <img src="image/anime3.jpg" alt="Demon slayer 3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+        </div>
+
+        <div>
+            <input type="checkbox" id="hobby3-toggle" class="toggle-trigger">
+            <label for="hobby3-toggle" class="hobby-box">
+                <div class="box-image-bg">
+                    <img src="image/lukis.jpg" alt="Visual Composition Cover">
+                </div>
+                <div class="box-text-content">
+                    <div class="box-header">
+                        <h3>Sketching</h3>
+                        <span class="click-hint">View Details</span>
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="panel-split">
+                            <div class="panel-text">
+                                <p><strong>Sketching was my talent:</strong> Since I was little, drawing was the one thing that always understood me, I could copy sketches almost perfectly and pour every feeling I couldn’t say out loud into my art. Whenever life felt too heavy or I had nothing else to hold onto, I would sit quietly with a pencil and lose myself in the comfort of creating something beautiful from emotion. I once dreamed of taking art as my diploma major, but without my family’s support, that dream slowly became just another sketch left unfinished.</p>
+                            </div>
+                            <div class="panel-gallery">
+                                <img src="image/lukis1.jpg" alt="Photo Snapshot 1">
+                                <img src="image/lukis2.jpg" alt="Photo Snapshot 2">
+                                <img src="image/lukis3.jpg" alt="Photo Snapshot 3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-links">
+        <a href="aboutme.html">About</a>
+        <a href="aboutme.html#legal">Privacy Policy</a>
+        <a href="aboutme.html#legal">Disclaimer</a>
+    </div>
+
+    <a href="https://www.instagram.com/rhythmmint?igsh=MW9haHdveWFlbzdmbQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">
+        Instagram
+    </a>
+
+    <p>Last Updated: May 2026</p>
+    <p>© 2026 Nur. All Rights Reserved.</p>
+    <p>This website is created for educational purposes only.</p>
+</div>
+
+</body>
+</html>

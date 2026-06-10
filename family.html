@@ -1,0 +1,462 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family - My Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "MS Sans Serif", Geneva, sans-serif;
+        }
+
+        body {
+            background-color: #fffdf9; 
+            background-image: linear-gradient(90deg, transparent 50%, #e3ecf5 50%);
+            background-size: 16px 100%; 
+            color: #2b3e50;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #fffdf9;
+            border-bottom: 3px solid #2b3e50;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #2b3e50;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border: 1px dashed transparent;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            color: #8bb2d6;
+            border: 1px dashed #2b3e50;
+            background-color: #fffefb;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        .header-zone {
+            text-align: center;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 6px 6px 0px #8bb2d6;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2b3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6b7d90;
+            font-size: 13px;
+        }
+
+        .kodfun-galeri { 
+            display: flex; 
+            height: 24rem; 
+            gap: 1.2rem;
+            width: 100%;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            box-shadow: 6px 6px 0px #cadcf0;
+            margin-bottom: 30px;
+        }
+
+        .galeri-item { 
+            flex: 1; 
+            border: 2px solid #2b3e50;
+            border-radius: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all .8s cubic-bezier(.25, .4, .45, 1.4);
+        }
+
+        .galeri-item:hover { 
+            flex: 5;
+        }
+
+        .galeri-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .galeri-item:hover img {
+            transform: scale(1.02);
+        }
+
+        .caption-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(43, 62, 80, 0.95);
+            color: #fffdf9;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .galeri-item:hover .caption-overlay {
+            transform: translateY(0);
+        }
+
+        .family-table-container {
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .family-table-container table {
+            color: #2b3e50;
+            border: 5px solid #2b3e50;
+            background-color: #fffdf9;
+            margin: 0 auto;
+        }
+        .family-table-container td {
+            border: 1px solid #2b3e50;
+        }
+
+        .intro-box {
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 5px 5px 0px #8bb2d6;
+            line-height: 1.6;
+            font-size: 15px;
+            color: #4f6378;
+        }
+
+        .intro-box h3 {
+            font-size: 16px;
+            color: #2b3e50;
+            margin-bottom: 10px;
+            text-transform: lowercase;
+        }
+
+        .footer {
+            margin-top: 80px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #2b3e50;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #cadcf0;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fffdf9;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            font-size: 11px;
+            opacity: 0.8;
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 2px solid #fffdf9;
+            background: #8bb2d6;
+            color: #2b3e50;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px #1a2936;
+        }
+
+        .social-btn:hover {
+            background: #fffdf9;
+            color: #2b3e50;
+            box-shadow: 1px 1px 0px #1a2936;
+            transform: translate(2px, 2px);
+        }
+
+        @media (max-width: 768px) {
+            .kodfun-galeri {
+                flex-direction: column;
+                height: auto;
+                gap: 0.8rem;
+            }
+            .galeri-item {
+                height: 120px;
+                flex: none;
+            }
+            .galeri-item:hover {
+                flex: none;
+                height: 220px;
+            }
+            .navbar a { 
+                display: inline-block; 
+                margin: 5px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="aboutme.html">About Me</a>
+        <a href="hobby.html">Hobby</a>
+        <a href="education.html">Education</a>
+        <a href="experience.html">Experience</a>
+        <a href="personalinterest.html">Personal Interest</a>
+        <a href="family.html">Family</a>
+        <a href="friends.html">Friends</a>
+    </div>
+
+    <div class="container">
+        <div class="header-zone">
+            <h2 class="page-title">── ✧ my family & siblings ✧ ──</h2>
+            <p class="subtitle">family isn't defined only by last names or by blood, </p>
+            <p class="subtitle">it's defined by commitment and by love. It means showing up when they need it most. It means having each other's backs.</p>
+            <p class="subtitle">It means choosing to love each other even on those days when you struggle to like each other. It means never giving up on each other!</p>
+        </div>
+        
+        <div class="kodfun-galeri">
+            
+            <div class="galeri-item">
+                <img src="image/family1.jpg" alt="Family gathering snapshot">
+                <div class="caption-overlay">Family Gathering at Perlis during Merisik Day of my nephew ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/family2.jpg" alt="Warm home moments">
+                <div class="caption-overlay">Family Photo on 1st Eid ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/family3.jpg" alt="Outdoor trip memory">
+                <div class="caption-overlay">Family Photo at Bagan Serai on 3rd Eid ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/family5.jpg" alt="Through the chapters timeline photo">
+                <div class="caption-overlay">Hang out with my beloved bro, sis and nieces ✦</div>
+            </div>
+        </div>
+
+        <div class="kodfun-galeri">
+            
+            <div class="galeri-item">
+                <img src="image/sibling1.jpg" alt="Family gathering snapshot">
+                <div class="caption-overlay">My 1st sister ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/sibling2.jpg" alt="Warm home moments">
+                <div class="caption-overlay">My 2nd sister and me ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/sibling3.jpg" alt="Outdoor trip memory">
+                <div class="caption-overlay">My 3th sister and me ✦</div>
+            </div>
+            
+            <div class="galeri-item">
+                <img src="image/sibling4.jpg" alt="Family gathering snapshot">
+                <div class="caption-overlay">My 4th sister ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/sibling5.jpg" alt="Warm home moments">
+                <div class="caption-overlay">My 5th brother ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/sibling6.jpg" alt="Outdoor trip memory">
+                <div class="caption-overlay">My 6th sister and me ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/sibling7.jpg" alt="Family gathering snapshot">
+                <div class="caption-overlay">My 7th brother and me ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/sibling8.jpg" alt="Warm home moments">
+                <div class="caption-overlay">My 8th sister and me ✦</div>
+            </div>
+
+            <div class="galeri-item">
+                <img src="image/sibling9.jpg" alt="Outdoor trip memory">
+                <div class="caption-overlay">My 9th brother and me ✦</div>
+            </div>
+             
+            <div class="galeri-item">
+                <img src="image/sibling10.jpg" alt="Outdoor trip memory">
+                <div class="caption-overlay">I, Me and Myself ✦</div>
+            </div>
+        </div>
+
+        <div class="family-table-container">
+            <h2>My Family Members:</h2>
+            <br>
+            <table border="5" width="85%" align="center" cellspacing="5" cellpadding="10">
+                <tr align="center" valign="middle">
+                    <td colspan="5">
+                        <img src="image/family2.jpg" width="700" height="500">
+                    </td>
+                </tr>
+                <tr align="center" valign="middle" bgcolor="cyan">
+                    <td rowspan="11"><b>MY FAMILY</b></td>
+                    <td><b>Name</b></td>
+                    <td><b>Relationship</b></td>
+                    <td><b>Age</b></td>
+                    <td><b>Job</b></td>
+                </tr>
+                <tr align="center" valign="middle">
+                    <td>Nur Hayati</td>
+                    <td>1st Sister</td>
+                    <td>51</td>
+                    <td>Pencen / Retired</td>
+                </tr>
+                <tr align="center" valign="middle">
+                    <td>Rozita</td>
+                    <td>2nd Sister</td>
+                    <td>50</td>
+                    <td>Housewife/Operator</td>
+                </tr>
+                <tr align="center" valign="middle">
+                    <td>Norlia</td>
+                    <td>3th Sister</td>
+                    <td>45</td>
+                    <td>Businesswomen/Wedding Planner</td>
+                </tr>
+                <tr align="center" valign="middle">
+                    <td>Rozilaton</td>
+                    <td>4th Sister</td>
+                    <td>43</td>
+                    <td>Operator in Jabil</td>
+		</tr>
+                <tr align="center" valign="middle">
+                    <td>Muhamad Azlan</td>
+                    <td>5th Brother</td>
+                    <td>42</td>
+                    <td>Operator in Osram</td>
+                </tr>
+		<tr align="center" valign="middle">
+                    <td>Siti Azlina</td>
+                    <td>6th Sister</td>
+                    <td>37</td>
+                    <td>Technician in Analog Device (ANC)</td>
+                </tr>
+                <tr align="center" valign="middle">
+                    <td>Muhamad Azuwan</td>
+                    <td>7th Sister</td>
+                    <td>35</td>
+                    <td>Technician in Analog Device (ANC)</td>
+                </tr>
+                <tr align="center" valign="middle">
+                    <td>Siti Azuwa Laila</td>
+                    <td>8th Sister</td>
+                    <td>33</td>
+                    <td>Operator in Jabil</td>
+                </tr>
+                <tr align="center" valign="middle">
+                    <td>Muhamad Fitri</td>
+                    <td>9th Brother</td>
+                    <td>31</td>
+                    <td>AEON Retail Leader</td>
+		</tr>
+                <tr align="center" valign="middle">
+                    <td>Nur Farra Izzatie </td>
+                    <td>Myself</td>
+                    <td>21</td>
+                    <td>Student of UiTM Merbok, Kedah</td>
+                </tr>
+            </table>
+            <br>
+        </div>
+
+        <div class="intro-box">
+            <h3>✦ my family means a lot to me</h3>
+            <p>What is life's greatest treasure?</p>
+            <p>Winning the lottery?</p>
+            <p>Having more money than you will ever need? No.</p>
+            <p>A loving family that you can always count on through thick and thin</p>
+            <p>and the people who define the word 'home' for you, are the greatest</p>
+            <p>treasure you can ever possess.</p>
+        </div>
+        
+    </div>
+
+    <div class="footer">
+    <div class="footer-links">
+        <a href="aboutme.html">About</a>
+        <a href="aboutme.html#legal">Privacy Policy</a>
+        <a href="aboutme.html#legal">Disclaimer</a>
+    </div>
+
+    <a href="https://www.instagram.com/rhythmmint?igsh=MW9haHdveWFlbzdmbQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">
+        Instagram
+    </a>
+
+    <p>Last Updated: May 2026</p>
+    <p>© 2026 Nur. All Rights Reserved.</p>
+    <p>This website is created for educational purposes only.</p>
+</div>
+
+</body>
+</html>

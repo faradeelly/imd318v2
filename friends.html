@@ -1,0 +1,351 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends - My Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "MS Sans Serif", Geneva, sans-serif;
+        }
+
+        body {
+            background-color: #fffdf9; 
+            background-image: linear-gradient(90deg, transparent 50%, #e3ecf5 50%);
+            background-size: 16px 100%; 
+            color: #2b3e50;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #fffdf9;
+            border-bottom: 3px solid #2b3e50;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #2b3e50;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border: 1px dashed transparent;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            color: #8bb2d6;
+            border: 1px dashed #2b3e50;
+            background-color: #fffefb;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header-zone {
+            text-align: center;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 6px 6px 0px #8bb2d6;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2b3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            color: #6b7d90;
+            font-size: 13px;
+        }
+
+        .filmstrip-container {
+            width: 100%;
+            overflow-x: auto;
+            display: flex;
+            gap: 20px;
+            padding: 20px 10px 30px 10px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filmstrip-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .filmstrip-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .filmstrip-container::-webkit-scrollbar-thumb {
+            background: #8bb2d6;
+            border-radius: 10px;
+        }
+
+        .strip-item {
+            flex: 0 0 300px; 
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+
+        .strip-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .media-holder {
+            width: 100%;
+            aspect-ratio: 4/5; 
+            overflow: hidden;
+            background: #e3ecf5;
+        }
+
+        .media-holder img, .media-holder video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media-holder video {
+            cursor: pointer;
+        }
+
+        .strip-meta {
+            margin-top: 10px;
+        }
+
+        .strip-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #2b3e50;
+        }
+
+        .strip-tag {
+            font-size: 10px;
+            color: #8bb2d6;
+            font-weight: bold;
+            text-transform: lowercase;
+            margin-top: 2px;
+        }
+
+        .bio-box {
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 6px 6px 0px #2b3e50;
+            line-height: 1.6;
+            font-size: 15px;
+            color: #4f6378;
+            margin-top: 30px;
+        }
+
+        .bio-box h3 {
+            font-size: 16px;
+            color: #2b3e50;
+            margin-bottom: 10px;
+            text-transform: lowercase;
+        }
+
+        .footer {
+            margin-top: 80px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #2b3e50;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #cadcf0;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fffdf9;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            font-size: 11px;
+            opacity: 0.8;
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 2px solid #fffdf9;
+            background: #8bb2d6;
+            color: #2b3e50;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px #1a2936;
+        }
+
+        .social-btn:hover {
+            background: #fffdf9;
+            color: #2b3e50;
+            box-shadow: 1px 1px 0px #1a2936;
+            transform: translate(2px, 2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="aboutme.html">About Me</a>
+        <a href="hobby.html">Hobby</a>
+        <a href="education.html">Education</a>
+        <a href="experience.html">Experience</a>
+        <a href="personalinterest.html">Personal Interest</a>
+        <a href="family.html">Family</a>
+        <a href="friends.html">Friends</a>
+    </div>
+
+    <div class="container">
+        <div class="header-zone">
+            <h2 class="page-title">── ✧ my friends ✧ ──</h2>
+            <p class="subtitle">a digital scrapbook of the people who make reality a whole lot brighter.</p>
+        </div>
+        
+        <div class="filmstrip-container">
+            
+            <div class="strip-item">
+                <div class="media-holder">
+                    <img src="image/friends7.jpg" alt="Memory">
+                </div>
+                <div class="strip-meta">
+                    <div class="strip-title">Us ☕</div>
+                    <div class="strip-tag">2024-2026-Foever <3</div>
+                </div>
+            </div>
+
+            <div class="strip-item">
+                <div class="media-holder">
+                    <img src="image/friends1.jpg" alt="Memory">
+                </div>
+                <div class="strip-meta">
+                    <div class="strip-title">Us, in sem 2 ☕</div>
+                    <div class="strip-tag">Bertam Date with my homies</div>
+                </div>
+            </div>
+
+	    <div class="strip-item">
+                <div class="media-holder">
+                    <img src="image/friends2.jpg" alt="Memory">
+                </div>
+                <div class="strip-meta">
+                    <div class="strip-title">5💙 + 2🧡 </div>
+                    <div class="strip-tag">I wish nothing but Us to not apart, always remember Us.</div>
+                </div>
+            </div>
+ 
+            <div class="strip-item">
+                <div class="media-holder">
+                    <img src="image/friends3.jpg" alt="Memory">
+                </div>
+                <div class="strip-meta">
+                    <div class="strip-title">Yasmin Hannani, my close friend 🧡 </div>
+                    <div class="strip-tag">She graduated this year, on May!!!</div>
+                </div>
+            </div>
+
+	    <div class="strip-item">
+                <div class="media-holder">
+                    <img src="image/friends4.jpg" alt="Memory">
+                </div>
+                <div class="strip-meta">
+                    <div class="strip-title">Just me and Min</div>
+                    <div class="strip-tag">We went berbuka together at Seagate and HanaFilms 🧡</div>
+                </div>
+            </div>
+
+	    <div class="strip-item">
+                <div class="media-holder">
+                    <img src="image/friends5.jpg" alt="Memory">
+                </div>
+                <div class="strip-meta">
+                    <div class="strip-title">Kind Love-Hate Classmate 📚</div>
+                    <div class="strip-tag">I wans't mean to say this, but it is what it is hihi, gonna miss this chaotic class</div>
+                </div>
+            </div>
+
+            <div class="strip-item">
+                <div class="media-holder">
+                    <img src="image/friends6.jpg" alt="Memory">
+                </div>
+                <div class="strip-meta">
+                    <div class="strip-title">My Buddies ✨</div>
+                    <div class="strip-tag">I would say, I wish I could get to know us a little sooner. Not as groupmate, maybe more? hihi. Thankyou being my groupmate for this 3-kinda semester, yall the best 🧡.</div>
+                </div>
+            </div>
+
+       </div>
+
+        <div class="bio-box">
+            <h3>✦ life updates are better shared</h3>
+            <p>
+                We were once just a group of students who met by chance, without intention and without any reason at all. Somehow, those ordinary moments turned strangers into friends, and friends into people who became an important part of each other's lives. We laughed, learned, struggled, and created countless memories together throughout our diploma journey. Now, as graduation slowly approaches, there is a quiet sadness in knowing that our paths may soon lead us in different directions. What we built was an unexpected friendship, one that arrived without warning yet became something truly precious. As we step into the next chapter of our lives, I hope this bond does not fade with time or distance, but remains as a beautiful reminder of the people who made these years unforgettable. 🤍✨
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <a href="aboutme.html">About</a>
+            <a href="aboutme.html#legal">Privacy Policy</a>
+            <a href="aboutme.html#legal">Disclaimer</a>
+        </div>
+
+        <a href="https://www.instagram.com/rhythmmint?igsh=MW9haHdveWFlbzdmbQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">
+            Instagram
+        </a>
+
+        <p>Last Updated: May 2026</p>
+        <p>© 2026 Nur. All Rights Reserved.</p>
+        <p>This website is created for educational purposes only.</p>
+    </div>
+
+</body>
+</html>

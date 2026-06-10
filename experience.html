@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "MS Sans Serif", Geneva, sans-serif;
+        }
+
+        body {
+            background-color: #fffdf9; 
+            background-image: linear-gradient(90deg, transparent 50%, #e3ecf5 50%);
+            background-size: 16px 100%; 
+            color: #2b3e50;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background: #fffdf9;
+            border-bottom: 3px solid #2b3e50;
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a, .dropbtn {
+            text-decoration: none;
+            color: #2b3e50;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border: 1px dashed transparent;
+            background: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .navbar a:hover, .dropdown:hover .dropbtn {
+            color: #8bb2d6;
+            border: 1px dashed #2b3e50;
+            background-color: #fffefb;
+        }
+
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #fffdf9;
+            min-width: 200px;
+            border: 3px solid #2b3e50;
+            box-shadow: 4px 4px 0px #8bb2d6;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 0;
+            text-align: left;
+        }
+
+        .dropdown-content a {
+            color: #2b3e50;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            margin: 0;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #e3ecf5;
+            color: #2b3e50;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-zone {
+            text-align: center;
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 20px;
+            margin-bottom: 40px;
+            width: 100%;
+            box-shadow: 6px 6px 0px #8bb2d6;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2b3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #6b7d90;
+            font-size: 13px;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            margin-top: 10px;
+            align-items: stretch; 
+        }
+
+        .simple-box {
+            background: #fffdf9;
+            border: 3px solid #2b3e50;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 6px 6px 0px #8bb2d6;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .simple-box:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px #2b3e50;
+        }
+
+        .box-top {
+            margin-bottom: 15px;
+        }
+
+        .chapter-num {
+            font-size: 11px;
+            font-weight: bold;
+            color: #8bb2d6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .box-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2b3e50;
+            margin-bottom: 4px;
+            text-transform: lowercase;
+        }
+
+        .box-title::before {
+            content: "✦ ";
+            color: #8bb2d6;
+        }
+
+        .box-sub {
+            font-size: 12px;
+            color: #4f6378;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .box-date {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            background: #e3ecf5;
+            border: 1px dashed #2b3e50;
+            padding: 3px 8px;
+            color: #2b3e50;
+        }
+
+        .box-image-wrapper {
+            width: 100%;
+            height: auto;          
+            max-height: 380px;     
+            border: 2px dashed #2b3e50;
+            margin-bottom: 15px;
+            background: #fffefb;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;    
+            display: block;
+        }
+
+        .exp-text-block {
+            margin-bottom: 15px;
+        }
+
+        .exp-text-block p {
+            font-size: 13px;
+            color: #4f6378;
+            line-height: 1.6;
+        }
+
+        .box-divider {
+            border: 0;
+            border-top: 1px dashed #2b3e50;
+            margin: 15px 0 12px 0;
+        }
+
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .skills-list li {
+            background-color: #fffefb;
+            border: 1px dashed #4f6378;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #4f6378;
+        }
+
+        .footer {
+            margin-top: 80px;
+            background: #2b3e50;
+            color: #fffdf9;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid #2b3e50;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #cadcf0;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: #fffdf9;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            font-size: 11px;
+            opacity: 0.8;
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .social-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            border: 2px solid #fffdf9;
+            background: #8bb2d6;
+            color: #2b3e50;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px #1a2936;
+        }
+
+        .social-btn:hover {
+            background: #fffdf9;
+            color: #2b3e50;
+            box-shadow: 1px 1px 0px #1a2936;
+            transform: translate(2px, 2px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar a { display: inline-block; margin: 5px; }
+            .experience-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="aboutme.html">About Me</a>
+        <a href="hobby.html">Hobby</a>
+        
+        <div class="dropdown">
+            <a href="education.html" class="dropbtn">Education</a>
+            <div class="dropdown-content">
+                <a href="education.html#preschool">Pre-School</a>
+                <a href="education.html#elementary">Elementary School</a>
+                <a href="education.html#highschool">High School</a>
+                <a href="education.html#diploma">Pre-Diploma & Diploma</a>
+            </div>
+        </div>
+
+        <a href="experience.html">Experience</a>
+        <a href="personalinterest.html">Personal Interest</a>
+        <a href="family.html">Family</a>
+        <a href="friends.html">Friends</a>
+    </div>
+
+    <div class="container">
+        <div class="header-zone">
+            <h2>── ✧ my journey ✧ ──</h2>
+            <p class="subtitle">"Every experience, whether helping a family business or learning in a professional environment, has contributed to my growth."</p>
+        </div>
+        
+        <div class="experience-grid">
+            
+            <div class="simple-box">
+                <div>
+                    <div class="box-top">
+                        <span class="chapter-num">Chapter 01</span>
+                        <h3 class="box-title">Helping Family Business</h3>
+                        <div class="box-sub">Make and Sell a Coq Keria</div>
+                        <span class="box-date">2021 - 2023</span>
+                    </div>
+                    
+                    <div class="box-image-wrapper">
+                        <img src="image/smallbusiness.jpg" alt="Production for sister's small business">
+                    </div>
+
+                    <div class="exp-text-block">
+                        <p>
+                            I helped my sister handle the day-to-day operations of her small traiditional snacks called Coq Keria that have brown sugar ontop of that. My main tasks included managing ingredient preparation, shaping products efficiently, and I also worked as cashier during the work day. I able to earned RM10-30 in a day. This experience taught me to have a good communication with customers and be professional during work.</p>
+                      
+                    </div>
+                </div>
+
+                <div>
+                    <hr class="box-divider">
+                    <ul class="skills-list">
+                        <li>Sales Support</li>
+                        <li>Customer Service</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="simple-box">
+                <div>
+                    <div class="box-top">
+                        <span class="chapter-num">Chapter 02</span>
+                        <h3 class="box-title">Industrial Training</h3>
+                        <div class="box-sub">Hospital Balik Pulau</div>
+                        <span class="box-date">2026</span>
+                    </div>
+
+                    <div class="box-image-wrapper">
+                        <img src="image/intern.jpg" alt="Data entry work at Hospital Balik Pulau">
+                    </div>
+
+                    <div class="exp-text-block">
+                        <p>
+                            During my internship at the Hospital Balik Pulau, I was responsible for processing and managing a high volume of file assets and records. I spent time organizing documents, tracking data entry logs, and updating their digital information cataloguing systems. I successfully finished my internship after 8 weeks spent at Hospital Balik Pulau, it was wonderful journey to experienced. 
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <hr class="box-divider">
+                    <ul class="skills-list">
+                        <li>Cataloguing</li>
+                        <li>Customer Service</li>
+                        <li>Insert a Patient Data</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <a href="aboutme.html">About</a>
+            <a href="aboutme.html#legal">Privacy Policy</a>
+            <a href="aboutme.html#legal">Disclaimer</a>
+        </div>
+
+        <a href="https://www.instagram.com/rhythmmint?igsh=MW9haHdveWFlbzdmbQ%3D%3D&utm_source=qr" target="_blank" class="social-btn">
+            Instagram
+        </a>
+
+        <p>Last Updated: May 2026</p>
+        <p>© 2026 Nur. All Rights Reserved.</p>
+        <p>This website is created for educational purposes only.</p>
+    </div>
+
+</body>
+</html>
